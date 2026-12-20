@@ -16,6 +16,24 @@ window.SITE_CONTENT = {
   workingPapers: [
     {
       title:
+        'From Records to Riches: An Automated Pipeline for Digitising French Tax Records, 1790-1870',
+      authors: 'with Noah Sutter',
+      image: 'assets/images/records_to_riches_graph.png',
+      pdf: 'papers/From_Records_to_Riches_An_Automated_Pipeline_for_Digitising_French_Tax_Records_1790-1870.pdf',
+      abstract:
+        'The <em>Tables des Successions et Absences</em> constitute one of the richest sources for studying wealth, inequality, and social mobility in modern France, recording individual-level wealth at death for the entire population from 1791 to 1870, yet they have remained largely inaccessible at scale. Prior digitisation efforts such as the <em>Enquête TRA</em> (approximately 56,000 individuals) are too small for disaggregated or linked intergenerational analysis. This paper presents an automated pipeline for digitising these handwritten tabular records. Applied across twenty French <em>départements</em>, the pipeline produces a database of over 5.3 million individual inheritance records, enabling fine-grained analysis by class, occupation, and region. We pair the pipeline with an evaluation framework examining downstream impacts on economic history analysis, alongside open-source model weights and pedagogical materials for the wider research community.',
+    },
+    {
+      title:
+        'The Structure and Evolution of Personal Faith in God: England, 1300-1858',
+      authors: 'with Neil J. Cummins',
+      image: 'assets/images/faith_graph.png',
+      pdf: 'papers/The_Structure_and_Evolution_of_Personal_Faith_in_God_England_1300-1858.pdf',
+      abstract:
+        "Using the full texts of roughly 26,000 English wills spanning 1300 to 1858, we construct quantitative measures of individual religiosity. We distinguish pro-forma performative belief in the preamble (<em>nominal religiosity</em>) from non-template religious expression in the substantive body of the will (<em>real religiosity</em>), and combine these indices with religious bequests and actions to estimate a continuous individual-level proxy for <em>latent religiosity</em> over five centuries. While all measures rise from 1300 to c. 1400 and nominal religiosity climbs to dominate 17th- and 18th-century wills before collapsing after 1750, real religious expression steadily declines from 1600 to 1850. Notably, latent religiosity began declining from high levels well before Henry VIII's Reformation of the 1530s, pointing to a long evolutionary shift in the English religious and cultural milieu preceding the Enlightenment and the Scientific and Industrial Revolutions.",
+    },
+    {
+      title:
         'The Persistence of the Aristocracy: Financial and Social Measures, England and Wales (1858-1907)',
       authors: null,
       image: 'assets/images/aristocracy_graph.png',
