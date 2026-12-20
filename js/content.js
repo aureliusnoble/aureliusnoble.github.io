@@ -40,7 +40,7 @@ window.SITE_CONTENT = {
       image: 'assets/images/faith_graph.png',
       pdf: 'papers/The_Structure_and_Evolution_of_Personal_Faith_in_God_England_1300-1858.pdf',
       abstract:
-        "Using the full texts of roughly 26,000 English wills spanning 1300 to 1858, we construct quantitative measures of individual religiosity. We distinguish pro-forma performative belief in the preamble (<em>nominal religiosity</em>) from non-template religious expression in the substantive body of the will (<em>real religiosity</em>), and combine these indices with religious bequests and actions to estimate a continuous individual-level proxy for <em>latent religiosity</em> over five centuries. While all measures rise from 1300 to c. 1400 and nominal religiosity climbs to dominate 17th- and 18th-century wills before collapsing after 1750, real religious expression steadily declines from 1600 to 1850. Notably, latent religiosity began declining from high levels well before Henry VIII's Reformation of the 1530s, pointing to a long evolutionary shift in the English religious and cultural milieu preceding the Enlightenment and the Scientific and Industrial Revolutions.",
+        'Using the full texts of roughly 26,000 English wills spanning 1300 to 1858, we construct quantitative measures of individual religiosity. We distinguish pro-forma performative belief in the preamble (<em>nominal religiosity</em>) from non-template religious expression in the substantive body of the will (<em>real religiosity</em>), and combine these indices with religious bequests and actions to estimate a continuous individual-level proxy for <em>latent religiosity</em> over five centuries.',
     },
     {
       title:
