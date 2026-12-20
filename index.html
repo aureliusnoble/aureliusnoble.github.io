@@ -4,7 +4,7 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Aurelius Noble</title>
-    <link rel="stylesheet" href="css/style.css?v=5" />
+    <link rel="stylesheet" href="css/style.css?v=6" />
     <link rel="icon" type="image/png" href="assets/images/favicon.png" />
   </head>
   <body>
@@ -66,7 +66,6 @@
         <div class="sim-control-group">
           <div class="sim-label-row">
             <span class="sim-label">Interaction Matrix</span>
-            <span class="sim-hint">Drag cells</span>
           </div>
           <div class="sim-matrix-grid" id="simMatrixGrid"></div>
           <div class="sim-matrix-legend">
@@ -92,6 +91,22 @@
           />
         </div>
 
+        <div class="sim-control-group">
+          <label class="sim-label-row" for="simMouseForce">
+            <span class="sim-label">Mouse Force</span>
+            <span class="sim-value" id="simMouseForceValue">-0.70</span>
+          </label>
+          <input
+            type="range"
+            id="simMouseForce"
+            class="sim-slider"
+            min="-1.00"
+            max="1.00"
+            step="0.01"
+            value="-0.70"
+          />
+        </div>
+
         <div class="sim-actions">
           <button type="button" class="sim-btn" id="simRandomizeBtn">
             Randomize
@@ -102,8 +117,8 @@
         </div>
       </div>
     </aside>
-    <script src="js/content.js?v=7"></script>
+    <script src="js/content.js?v=8"></script>
     <script src="js/main.js?v=3"></script>
-    <script src="js/simulation.js?v=3"></script>
+    <script src="js/simulation.js?v=4"></script>
   </body>
 </html>
