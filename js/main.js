@@ -39,7 +39,7 @@ document.addEventListener('DOMContentLoaded', () => {
       </section>`;
   }
 
-  function renderWorkingPapers() {
+  function renderResearch() {
     const items = content.workingPapers
       .map((paper) => {
         const titleLinkAttrs = paper.pdf
@@ -67,7 +67,11 @@ document.addEventListener('DOMContentLoaded', () => {
       })
       .join('<hr>');
 
-    return `<section class="research-section">${items}</section>`;
+    return `
+      <section class="research-section">
+        <h2 class="section-heading">Working Papers</h2>
+        ${items}
+      </section>`;
   }
 
   function renderWorkshops() {
@@ -120,38 +124,54 @@ document.addEventListener('DOMContentLoaded', () => {
   }
 
   const renderers = {
+    home: renderAbout,
     about: renderAbout,
-    workingpapers: renderWorkingPapers,
-    inprogress: renderWorkingPapers,
+    research: renderResearch,
+    workingpapers: renderResearch,
+    inprogress: renderResearch,
     workshops: renderWorkshops,
     contact: renderContact,
   };
 
-  function updateContent(pageName, pushToHistory = false) {
-    if (pageName === 'home') {
-      pageContent.style.opacity = 0;
-      setTimeout(() => {
-        pageContent.innerHTML = '';
-      }, 500);
+  function normalizePage(pageName) {
+    if (!pageName || pageName === 'home') return 'about';
+    if (pageName === 'workingpapers' || pageName === 'inprogress') {
+      return 'research';
+    }
+    return renderers[pageName] ? pageName : 'about';
+  }
 
-      if (pushToHistory) {
-        window.history.pushState({ page: 'home' }, '', '#home');
-      }
+  function setActiveNav(canonicalPage) {
+    navLinks.forEach((link) => {
+      const target = (link.getAttribute('href') || '').replace('#', '');
+      link.classList.toggle('active-link', target === canonicalPage);
+    });
+  }
+
+  function updateContent(rawPageName, pushToHistory = false, immediate = false) {
+    const pageName = normalizePage(rawPageName);
+    const render = renderers[pageName];
+    setActiveNav(pageName);
+
+    if (immediate) {
+      pageContent.innerHTML = render();
+      window.scrollTo(0, 0);
+      requestAnimationFrame(() => {
+        pageContent.style.opacity = 1;
+      });
       return;
     }
-
-    const render = renderers[pageName];
-    if (!render) return;
 
     pageContent.style.opacity = 0;
     setTimeout(() => {
       pageContent.innerHTML = render();
+      window.scrollTo(0, 0);
       pageContent.style.opacity = 1;
 
       if (pushToHistory) {
         window.history.pushState({ page: pageName }, '', `#${pageName}`);
       }
-    }, 500);
+    }, 200);
   }
 
   document.querySelectorAll('nav a, .header-link').forEach((link) => {
@@ -162,24 +182,23 @@ document.addEventListener('DOMContentLoaded', () => {
       if (pageName.includes('#')) {
         pageName = pageName.split('#')[1];
       }
-      updateContent(pageName, true);
+      updateContent(pageName, true, false);
       this.blur();
     });
   });
 
   window.addEventListener('popstate', (event) => {
     if (event.state && event.state.page) {
-      updateContent(event.state.page);
+      updateContent(event.state.page, false, false);
     } else if (window.location.hash) {
-      updateContent(window.location.hash.replace('#', ''));
+      updateContent(window.location.hash.replace('#', ''), false, false);
     } else {
-      updateContent('home');
+      updateContent('about', false, false);
     }
   });
 
-  if (window.location.hash) {
-    updateContent(window.location.hash.replace('#', ''));
-  } else {
-    updateContent('home');
-  }
+  const initialPage = window.location.hash
+    ? window.location.hash.replace('#', '')
+    : 'about';
+  updateContent(initialPage, false, true);
 });

@@ -4,14 +4,14 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Aurelius Noble</title>
-    <link rel="stylesheet" href="css/style.css" />
+    <link rel="stylesheet" href="css/style.css?v=3" />
     <link rel="icon" type="image/png" href="assets/images/favicon.png" />
   </head>
   <body>
     <canvas id="simulationCanvas"></canvas>
     <div class="content">
       <header>
-        <a href="#home" class="header-link">
+        <a href="#about" class="header-link">
           <div class="header-content">
             <h1>Aurelius Noble</h1>
             <p>Machine Learning Researcher | Quantitative Economic Historian</p>
@@ -21,12 +21,7 @@
         <nav>
           <ul>
             <li><a href="#about" id="about">About</a></li>
-            <li class="dropdown" id="research">
-              <a href="#workingpapers">Research</a>
-              <ul class="dropdown-content">
-                <li><a href="#workingpapers" id="workingpapers">Working Papers</a></li>
-              </ul>
-            </li>
+            <li><a href="#research" id="research">Research</a></li>
             <li><a href="#workshops" id="workshops">Workshops</a></li>
             <li><a href="#contact" id="contact">Contact</a></li>
           </ul>
@@ -37,8 +32,79 @@
         <p>© Aurelius Noble</p>
       </footer>
     </div>
-    <script src="js/content.js"></script>
-    <script src="js/main.js"></script>
-    <script src="js/simulation.js"></script>
+    <aside class="sim-drawer" id="simDrawer" aria-label="Simulation controls">
+      <button
+        type="button"
+        class="sim-drawer-toggle"
+        id="simDrawerToggle"
+        aria-expanded="false"
+        aria-controls="simDrawerPanel"
+        aria-label="Toggle simulation controls"
+        title="Simulation parameters"
+      >
+        <svg
+          class="sim-toggle-icon"
+          width="14"
+          height="14"
+          viewBox="0 0 16 16"
+          fill="none"
+          aria-hidden="true"
+        >
+          <path
+            d="M10.5 3L5.5 8L10.5 13"
+            stroke="currentColor"
+            stroke-width="2"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+          />
+        </svg>
+      </button>
+      <div class="sim-drawer-panel" id="simDrawerPanel">
+        <div class="sim-drawer-header">
+          <h2>Simulation</h2>
+        </div>
+
+        <div class="sim-control-group">
+          <div class="sim-label-row">
+            <span class="sim-label">Interaction Matrix</span>
+            <span class="sim-hint">Drag cells</span>
+          </div>
+          <div class="sim-matrix-grid" id="simMatrixGrid"></div>
+          <div class="sim-matrix-legend">
+            <span class="sim-legend-repel">Repel (-1)</span>
+            <span>0</span>
+            <span class="sim-legend-attract">Attract (+1)</span>
+          </div>
+        </div>
+
+        <div class="sim-control-group">
+          <label class="sim-label-row" for="simForceScale">
+            <span class="sim-label">Force Scale</span>
+            <span class="sim-value" id="simForceScaleValue">0.70</span>
+          </label>
+          <input
+            type="range"
+            id="simForceScale"
+            class="sim-slider"
+            min="0.10"
+            max="1.00"
+            step="0.01"
+            value="0.70"
+          />
+        </div>
+
+        <div class="sim-actions">
+          <button type="button" class="sim-btn" id="simRandomizeBtn">
+            Randomize
+          </button>
+          <button type="button" class="sim-btn" id="simRespawnBtn">
+            Respawn
+          </button>
+        </div>
+      </div>
+    </aside>
+    <script src="js/content.js?v=3"></script>
+    <script src="js/main.js?v=3"></script>
+    <script src="js/simulation.js?v=3"></script>
   </body>
 </html>
