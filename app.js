@@ -349,16 +349,14 @@ document.addEventListener('DOMContentLoaded', () => {
             <img src="headshot2.png" alt="Headshot">
         </div>
         <div class="about-text">
-            <p>I am a PhD candidate in Economic History at the London School of Economics, supervised by Olivier Accominotti and Neil Cummins. I also work as a Research Engineer at Transkribus.<br><br>
+            <p>I am Research Lead at Transkribus, focusing on integrating and evaluating new deep learning architectures for historical document transcription and structured data analysis.<br><br>
             
-            My research looks at long-run wealth inequality, and the persistence of aristocratic elites, with a focus on 'Big Data' collection methods (automated transcription and natural language processing) and network analysis.
+            My background is in quantitative economic history (PhD, London School of Economics), applying 'Big Data' methods—automated transcription, natural language processing, and network analysis—to long-run wealth inequality, social mobility, and elite persistence.
             <br><br>
-            <a href="CV - Aurelius Noble - January 2024.pdf" target="_blank"class="cv-link">CV</a></p>
-
-            </p>
+            <a href="CV - Aurelius Noble - January 2024.pdf" target="_blank" class="cv-link">CV</a></p>
         </div>
     </section>`,
-    inprogress: `
+    workingpapers: `
     <section class="research-section">
       <div class="research-item">
         <div class="research-img">
@@ -391,7 +389,7 @@ document.addEventListener('DOMContentLoaded', () => {
           <h3><a  class="paper-link">A Testament to Revolution? The Nobility and Wealth Mobility in France, 1790-1870</a></h3>
               <p><em>with Noah Sutter</em></p> <!-- Added italicized text here -->
 
-          <p>This project looks at the persistence of the French nobility. The Revolution constituted a clear, violent break from the past. Yet, there has been little quantitative examination of how this affected the nobility. Why rose to take their place? In what institutions and organisations did they persist? Was decline related directly to the confiscation of assets? We aim to digitise the <em>tables des successions et absences</em>, and through this provide new estimates of social mobility and class based inequalities.</p>
+          <p>This project looks at the persistence of the French nobility. The Revolution constituted a clear, violent break from the past. Yet, there has been little quantitative examination of how this affected the nobility. Who rose to take their place? In what institutions and organisations did they persist? Was decline related directly to the confiscation of assets? We aim to digitise the <em>tables des successions et absences</em>, and through this provide new estimates of social mobility and class based inequalities.</p>
 
         </div>
       </div>
@@ -425,8 +423,11 @@ document.addEventListener('DOMContentLoaded', () => {
     contact: `
     <section class="contact-section">
       <div class="contact-info">
-        <a href="mailto:a.j.noble@lse.ac.uk" class="email-link">
-          <img src="email_icon.png" alt="Email Icon" class="contact-icon"/>a.j.noble@lse.ac.uk
+        <a href="mailto:aureliusnoble@gmail.com" class="email-link">
+          <img src="email_icon.png" alt="Email Icon" class="contact-icon"/>aureliusnoble@gmail.com
+        </a>
+        <a href="https://github.com/aureliusnoble" target="_blank" class="github-link">
+          <img src="github_icon.svg" alt="GitHub Icon" class="contact-icon"/>github.com/aureliusnoble
         </a>
         <a href="https://twitter.com/AureliusNoble" target="_blank" class="twitter-link">
           <img src="X_icon.png" alt="X Icon" class="contact-icon"/>@AureliusNoble
@@ -434,6 +435,7 @@ document.addEventListener('DOMContentLoaded', () => {
       </div>
     </section>`,
   };
+  pages.inprogress = pages.workingpapers;
 
   const pageContent = document.getElementById('pageContent');
 
