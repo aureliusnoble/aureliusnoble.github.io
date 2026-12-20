@@ -18,7 +18,20 @@ window.SITE_CONTENT = {
       title:
         'From Records to Riches: An Automated Pipeline for Digitising French Tax Records, 1790-1870',
       authors: 'with Noah Sutter',
-      image: 'assets/images/records_to_riches_graph.png?v=9',
+      images: [
+        {
+          label: '(a) False Matches',
+          src: 'assets/images/records_to_riches_8a.png',
+        },
+        {
+          label: '(b) Sample',
+          src: 'assets/images/records_to_riches_8b.png',
+        },
+        {
+          label: '(c) Attenuation',
+          src: 'assets/images/records_to_riches_8c.png',
+        },
+      ],
       pdf: 'papers/From_Records_to_Riches_An_Automated_Pipeline_for_Digitising_French_Tax_Records_1790-1870.pdf',
       abstract:
         'The <em>Tables des Successions et Absences</em> constitute one of the richest sources for studying wealth, inequality, and social mobility in modern France, recording individual-level wealth at death for the entire population from 1791 to 1870, yet they have remained largely inaccessible at scale. Prior digitisation efforts such as the <em>Enquête TRA</em> (approximately 56,000 individuals) are too small for disaggregated or linked intergenerational analysis. This paper presents an automated deep learning pipeline for digitising these handwritten tabular records. Applied across twenty French <em>départements</em>, the pipeline produces a database of over 5.3 million individual inheritance records, enabling fine-grained analysis by class, occupation, and region.<br><br>As digitisation pipelines and empirical regressions are typically evaluated in isolation, low aggregate transcription error rates can conceal non-random measurement error that biases downstream estimates. We pair the pipeline with a diagnostic framework examining how heteroskedastic extraction noise, record-linkage errors, and language-model priors propagate into econometric estimates of inequality and mobility, alongside open-source model weights and workshops for the wider research community.',

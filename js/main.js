@@ -39,6 +39,40 @@ document.addEventListener('DOMContentLoaded', () => {
       </section>`;
   }
 
+  function renderPaperMedia(paper) {
+    if (paper.images && paper.images.length > 1) {
+      paper.images.forEach((img) => {
+        const preload = new Image();
+        preload.src = img.src;
+      });
+      const first = paper.images[0];
+      const tabs = paper.images
+        .map(
+          (img, idx) => `
+            <button
+              type="button"
+              class="figure-tab${idx === 0 ? ' active' : ''}"
+              data-src="${img.src}"
+              data-alt="${paper.title} - ${img.label}"
+              role="tab"
+              aria-selected="${idx === 0 ? 'true' : 'false'}"
+            >${img.label}</button>`
+        )
+        .join('');
+
+      return `
+        <div class="research-img research-gallery">
+          <img src="${first.src}" alt="${paper.title} - ${first.label}" class="gallery-img" title="Click to cycle panels">
+          <div class="figure-switcher" role="tablist" aria-label="Figure panels">${tabs}</div>
+        </div>`;
+    }
+
+    return `
+      <div class="research-img">
+        <img src="${paper.image}" alt="${paper.title}">
+      </div>`;
+  }
+
   function renderResearch() {
     const items = content.workingPapers
       .map((paper) => {
@@ -54,9 +88,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
         return `
           <div class="research-item">
-            <div class="research-img">
-              <img src="${paper.image}" alt="${paper.title}">
-            </div>
+            ${renderPaperMedia(paper)}
             <div class="research-content">
               <h3><a ${titleLinkAttrs} class="paper-link">${paper.title}</a></h3>
               ${authorsHtml}
@@ -173,6 +205,35 @@ document.addEventListener('DOMContentLoaded', () => {
       }
     }, 200);
   }
+
+  pageContent.addEventListener('click', (e) => {
+    const tab = e.target.closest('.figure-tab');
+    if (tab) {
+      const gallery = tab.closest('.research-gallery');
+      if (!gallery) return;
+      const img = gallery.querySelector('.gallery-img');
+      img.src = tab.dataset.src;
+      img.alt = tab.dataset.alt;
+      gallery.querySelectorAll('.figure-tab').forEach((btn) => {
+        const isActive = btn === tab;
+        btn.classList.toggle('active', isActive);
+        btn.setAttribute('aria-selected', isActive ? 'true' : 'false');
+      });
+      return;
+    }
+
+    const clickedImg = e.target.closest('.research-gallery .gallery-img');
+    if (clickedImg) {
+      const gallery = clickedImg.closest('.research-gallery');
+      const tabs = Array.from(gallery.querySelectorAll('.figure-tab'));
+      if (!tabs.length) return;
+      const currentIdx = tabs.findIndex((btn) =>
+        btn.classList.contains('active')
+      );
+      const nextTab = tabs[(currentIdx + 1) % tabs.length];
+      nextTab.click();
+    }
+  });
 
   document.querySelectorAll('nav a, .header-link').forEach((link) => {
     link.addEventListener('click', function (e) {
