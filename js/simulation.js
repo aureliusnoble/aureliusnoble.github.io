@@ -31,7 +31,8 @@
   const BASIC_REPULSIVE_FORCE_STRENGTH = 0.1;
   const BASIC_REPULSIVE_MAX_DISTANCE = 10;
   const INV_BASIC_REPULSIVE_MAX_DIST = 1 / BASIC_REPULSIVE_MAX_DISTANCE;
-  const MOUSE_REPULSION_FORCE = 140;
+  const MAX_MOUSE_FORCE = 200;
+  const DEFAULT_MOUSE_FORCE_NORM = -0.7;
   const MOUSE_EFFECT_RADIUS = 120;
   const MOUSE_EFFECT_RADIUS_SQ = MOUSE_EFFECT_RADIUS * MOUSE_EFFECT_RADIUS;
   const PARTICLE_DENSITY = 0.0003;
@@ -46,6 +47,7 @@
   const baseMatrix = new Float32Array(NUM_TYPES * NUM_TYPES);
   const effectiveMatrix = new Float32Array(NUM_TYPES * NUM_TYPES);
   let scalingFactor = 0.7;
+  let mouseForceNorm = DEFAULT_MOUSE_FORCE_NORM;
 
   function syncEffectiveMatrix() {
     for (let k = 0; k < 16; k++) {
@@ -307,20 +309,26 @@
       }
     }
 
-    if (includeMouse && mouse.x !== undefined && mouse.y !== undefined) {
+    if (
+      includeMouse &&
+      mouse.x !== undefined &&
+      mouse.y !== undefined &&
+      Math.abs(mouseForceNorm) >= 0.005
+    ) {
       const mx = mouse.x;
       const my = mouse.y;
-      const mouseScale = MOUSE_REPULSION_FORCE * FORCE_SCALE;
+      // Negative mouseForceNorm repels (+mdx), positive attracts (-mdx)
+      const mouseScale = -mouseForceNorm * MAX_MOUSE_FORCE * FORCE_SCALE;
 
       for (let i = 0; i < count; i++) {
         const mdx = px[i] - mx;
         const mdy = py[i] - my;
         const mDistSq = mdx * mdx + mdy * mdy;
 
-        if (mDistSq < MOUSE_EFFECT_RADIUS_SQ && mDistSq > 0) {
-          const repulsion = mouseScale / Math.sqrt(mDistSq);
-          vx[i] += mdx * repulsion;
-          vy[i] += mdy * repulsion;
+        if (mDistSq < MOUSE_EFFECT_RADIUS_SQ && mDistSq > 1) {
+          const factor = mouseScale / Math.sqrt(mDistSq);
+          vx[i] += mdx * factor;
+          vy[i] += mdy * factor;
         }
       }
     }
@@ -452,9 +460,16 @@
       }
     }
 
-    if (mouse.x !== undefined && mouse.y !== undefined) {
+    if (
+      mouse.x !== undefined &&
+      mouse.y !== undefined &&
+      Math.abs(mouseForceNorm) >= 0.005
+    ) {
       const mx = mouse.x;
       const my = mouse.y;
+      const isMouseAttract = mouseForceNorm > 0;
+      const lineStrength = (2550 * Math.abs(mouseForceNorm)) / 0.7;
+
       for (let i = 0; i < count; i++) {
         const x = px[i];
         const y = py[i];
@@ -464,8 +479,8 @@
 
         if (distSq < MOUSE_EFFECT_RADIUS_SQ) {
           const dist = Math.sqrt(distSq);
-          const delta = dist > 0 ? Math.round(2550 / dist) : 255;
-          const bucket = bucketForDelta(delta, false);
+          const delta = dist > 0 ? Math.round(lineStrength / dist) : 255;
+          const bucket = bucketForDelta(delta, isMouseAttract);
           pushLineSegment(bucket, mx, my, x, y);
         }
       }
@@ -543,22 +558,29 @@
     const matrixContainer = document.getElementById('simMatrixGrid');
     const scaleInput = document.getElementById('simForceScale');
     const scaleValue = document.getElementById('simForceScaleValue');
+    const mouseForceInput = document.getElementById('simMouseForce');
+    const mouseForceValue = document.getElementById('simMouseForceValue');
     const randomizeBtn = document.getElementById('simRandomizeBtn');
     const respawnBtn = document.getElementById('simRespawnBtn');
 
     if (!drawer || !toggleBtn || !matrixContainer) return;
 
-    const cellButtons = new Array(16);
+    const cellElements = new Array(16);
+    const cellValueSpans = new Array(16);
 
-    function formatCellValue(val) {
+    function formatSignedValue(val) {
       if (Math.abs(val) < 0.005) return '0.00';
       return (val > 0 ? '+' : '') + val.toFixed(2);
     }
 
-    function applyCellVisual(cellEl, val) {
+    function applyCellVisual(index, val) {
+      const cellEl = cellElements[index];
+      const valSpan = cellValueSpans[index];
+      if (!cellEl || !valSpan) return;
+
       const clamped = Math.max(-1, Math.min(1, val));
       const mag = Math.abs(clamped);
-      cellEl.textContent = formatCellValue(clamped);
+      valSpan.textContent = formatSignedValue(clamped);
       cellEl.setAttribute('aria-valuenow', clamped.toFixed(2));
 
       if (mag < 0.03) {
@@ -582,9 +604,7 @@
 
     function syncControlsFromState() {
       for (let k = 0; k < 16; k++) {
-        if (cellButtons[k]) {
-          applyCellVisual(cellButtons[k], baseMatrix[k]);
-        }
+        applyCellVisual(k, baseMatrix[k]);
       }
       if (scaleInput) {
         scaleInput.value = scalingFactor.toFixed(2);
@@ -592,15 +612,64 @@
       if (scaleValue) {
         scaleValue.textContent = scalingFactor.toFixed(2);
       }
+      if (mouseForceInput) {
+        mouseForceInput.value = mouseForceNorm.toFixed(2);
+      }
+      if (mouseForceValue) {
+        mouseForceValue.textContent = formatSignedValue(mouseForceNorm);
+      }
     }
 
     function updateMatrixEntry(index, nextValue) {
       const clamped = Math.max(-1, Math.min(1, nextValue));
       baseMatrix[index] = clamped;
       effectiveMatrix[index] = clamped * scalingFactor;
-      if (cellButtons[index]) {
-        applyCellVisual(cellButtons[index], clamped);
-      }
+      applyCellVisual(index, clamped);
+    }
+
+    function bindStepButton(btn, index, delta) {
+      let holdTimeout = null;
+      let holdInterval = null;
+
+      const clearHold = () => {
+        if (holdTimeout !== null) {
+          clearTimeout(holdTimeout);
+          holdTimeout = null;
+        }
+        if (holdInterval !== null) {
+          clearInterval(holdInterval);
+          holdInterval = null;
+        }
+      };
+
+      const stepOnce = () => {
+        const stepped = Math.round((baseMatrix[index] + delta) * 100) / 100;
+        updateMatrixEntry(index, stepped);
+      };
+
+      btn.addEventListener('pointerdown', (e) => {
+        if (e.button !== 0 && e.pointerType === 'mouse') return;
+        e.preventDefault();
+        e.stopPropagation();
+        stepOnce();
+        clearHold();
+        holdTimeout = setTimeout(() => {
+          holdInterval = setInterval(stepOnce, 85);
+        }, 320);
+      });
+
+      btn.addEventListener('pointerup', clearHold);
+      btn.addEventListener('pointercancel', clearHold);
+      btn.addEventListener('pointerleave', clearHold);
+      btn.addEventListener('blur', clearHold);
+      btn.addEventListener('dblclick', (e) => e.stopPropagation());
+      btn.addEventListener('keydown', (e) => {
+        if (e.key === 'Enter' || e.key === ' ') {
+          e.preventDefault();
+          e.stopPropagation();
+          stepOnce();
+        }
+      });
     }
 
     // Build 5x5 grid (corner + 4 column headers + 4 rows of [row header + 4 cells])
@@ -635,17 +704,43 @@
 
       for (let col = 0; col < NUM_TYPES; col++) {
         const idx = row * NUM_TYPES + col;
+        const pairLabel = `${PARTICLE_COLOR_NAMES[row]} to ${PARTICLE_COLOR_NAMES[col]}`;
+
         const cell = document.createElement('div');
         cell.className = 'sim-matrix-cell';
         cell.tabIndex = 0;
         cell.setAttribute('role', 'spinbutton');
         cell.setAttribute('aria-valuemin', '-1');
         cell.setAttribute('aria-valuemax', '1');
-        cell.setAttribute(
-          'aria-label',
-          `${PARTICLE_COLOR_NAMES[row]} to ${PARTICLE_COLOR_NAMES[col]} force`
-        );
-        cell.title = `${PARTICLE_COLOR_NAMES[row]} → ${PARTICLE_COLOR_NAMES[col]}: drag to adjust, double-click to zero`;
+        cell.setAttribute('aria-label', `${pairLabel} force`);
+        cell.title = `${PARTICLE_COLOR_NAMES[row]} → ${PARTICLE_COLOR_NAMES[col]}`;
+
+        const valSpan = document.createElement('span');
+        valSpan.className = 'sim-cell-val';
+        cell.appendChild(valSpan);
+
+        const controls = document.createElement('div');
+        controls.className = 'sim-cell-controls';
+
+        const minusBtn = document.createElement('button');
+        minusBtn.type = 'button';
+        minusBtn.className = 'sim-cell-step';
+        minusBtn.tabIndex = -1;
+        minusBtn.textContent = '−';
+        minusBtn.setAttribute('aria-label', `Decrease ${pairLabel} force`);
+        bindStepButton(minusBtn, idx, -0.1);
+
+        const plusBtn = document.createElement('button');
+        plusBtn.type = 'button';
+        plusBtn.className = 'sim-cell-step';
+        plusBtn.tabIndex = -1;
+        plusBtn.textContent = '+';
+        plusBtn.setAttribute('aria-label', `Increase ${pairLabel} force`);
+        bindStepButton(plusBtn, idx, 0.1);
+
+        controls.appendChild(minusBtn);
+        controls.appendChild(plusBtn);
+        cell.appendChild(controls);
 
         let dragStartX = 0;
         let dragStartY = 0;
@@ -701,7 +796,8 @@
           }
         });
 
-        cellButtons[idx] = cell;
+        cellElements[idx] = cell;
+        cellValueSpans[idx] = valSpan;
         matrixContainer.appendChild(cell);
       }
     }
@@ -729,6 +825,18 @@
           syncEffectiveMatrix();
           if (scaleValue) {
             scaleValue.textContent = scalingFactor.toFixed(2);
+          }
+        }
+      });
+    }
+
+    if (mouseForceInput) {
+      mouseForceInput.addEventListener('input', () => {
+        const nextMouseForce = parseFloat(mouseForceInput.value);
+        if (!Number.isNaN(nextMouseForce)) {
+          mouseForceNorm = Math.max(-1.0, Math.min(1.0, nextMouseForce));
+          if (mouseForceValue) {
+            mouseForceValue.textContent = formatSignedValue(mouseForceNorm);
           }
         }
       });

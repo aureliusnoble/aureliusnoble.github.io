@@ -424,8 +424,8 @@ nav a.active-link {
 }
 
 .sim-drawer-panel {
-  width: 264px;
-  max-width: calc(100vw - 44px);
+  width: 284px;
+  max-width: calc(100vw - 40px);
   box-sizing: border-box;
   background-color: rgba(245, 245, 245, 0.9);
   backdrop-filter: blur(10px);
@@ -433,10 +433,10 @@ nav a.active-link {
   border: 1px solid rgba(0, 0, 0, 0.1);
   border-right: none;
   border-radius: 10px 0 0 10px;
-  padding: 16px;
+  padding: 15px 16px;
   display: flex;
   flex-direction: column;
-  gap: 14px;
+  gap: 12px;
 }
 
 .sim-drawer.open .sim-drawer-panel {
@@ -456,7 +456,7 @@ nav a.active-link {
 .sim-control-group {
   display: flex;
   flex-direction: column;
-  gap: 7px;
+  gap: 6px;
 }
 
 .sim-label-row {
@@ -472,11 +472,6 @@ nav a.active-link {
   color: #222;
 }
 
-.sim-hint {
-  font-size: 11px;
-  color: #777;
-}
-
 .sim-value {
   font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
   font-size: 12px;
@@ -487,7 +482,7 @@ nav a.active-link {
 
 .sim-matrix-grid {
   display: grid;
-  grid-template-columns: 18px repeat(4, 1fr);
+  grid-template-columns: 16px repeat(4, 1fr);
   gap: 5px;
   align-items: center;
 }
@@ -516,21 +511,70 @@ nav a.active-link {
 }
 
 .sim-matrix-cell {
-  height: 30px;
-  border-radius: 5px;
+  height: 42px;
+  border-radius: 6px;
   border: 1px solid rgba(0, 0, 0, 0.12);
   display: flex;
-  align-items: center;
-  justify-content: center;
+  flex-direction: column;
+  align-items: stretch;
+  justify-content: space-between;
+  overflow: hidden;
   font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
   font-size: 11px;
   font-weight: 600;
   font-variant-numeric: tabular-nums;
-  cursor: ns-resize;
   user-select: none;
   -webkit-user-select: none;
   touch-action: none;
   transition: transform 0.1s ease, box-shadow 0.15s ease;
+}
+
+.sim-cell-val {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: ns-resize;
+  line-height: 1;
+  padding-top: 1px;
+}
+
+.sim-cell-controls {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  height: 17px;
+  border-top: 1px solid rgba(0, 0, 0, 0.09);
+  background-color: rgba(255, 255, 255, 0.35);
+}
+
+.sim-cell-step {
+  border: none;
+  background: transparent;
+  padding: 0;
+  margin: 0;
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: 12px;
+  font-weight: 700;
+  line-height: 1;
+  color: inherit;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  user-select: none;
+  transition: background-color 0.12s ease;
+}
+
+.sim-cell-step + .sim-cell-step {
+  border-left: 1px solid rgba(0, 0, 0, 0.09);
+}
+
+.sim-cell-step:hover {
+  background-color: rgba(0, 0, 0, 0.1);
+}
+
+.sim-cell-step:active {
+  background-color: rgba(0, 0, 0, 0.2);
 }
 
 .sim-matrix-cell:hover,
@@ -540,7 +584,7 @@ nav a.active-link {
 }
 
 .sim-matrix-cell.dragging {
-  transform: scale(1.06);
+  transform: scale(1.05);
   box-shadow: 0 2px 8px rgba(0, 0, 0, 0.18);
   z-index: 2;
 }
@@ -550,7 +594,7 @@ nav a.active-link {
   justify-content: space-between;
   font-size: 10.5px;
   color: #777;
-  padding-left: 23px;
+  padding-left: 21px;
 }
 
 .sim-legend-repel {
