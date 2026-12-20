@@ -1,4 +1,0 @@
-- Set up for mobile (hamburger)
-- background small text, rounded
-- Add content
-- max calculations
