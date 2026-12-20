@@ -349,7 +349,7 @@ document.addEventListener('DOMContentLoaded', () => {
             <img src="headshot2.png" alt="Headshot">
         </div>
         <div class="about-text">
-            <p>I am Research Lead at Transkribus, focusing on integrating and evaluating new deep learning architectures for historical document transcription and structured data analysis.<br><br>
+            <p>I am Research Lead at Transkribus, focusing on integrating and evaluating new deep learning architectures for historical document transcription and structured data analysis. I am also Technical Lead on a <a href="https://www.lse.ac.uk/lse-academic-awarded-ukri-fellowship-to-unlock-handwritten-wills-with-ai" target="_blank" rel="noopener noreferrer">UKRI Turing Innovation Fellowship</a> and Technical Lead for Computer Vision on <a href="https://www.linkedin.com/posts/nemo-project-language-modules-development-a6946134a_eudefence-hlt-defence-activity-7292109578576490496-a-QA" target="_blank" rel="noopener noreferrer">NEMO</a>, a European Commission project funded by the European Defence Fund (EDF).<br><br>
             
             My background is in quantitative economic history (PhD, London School of Economics), applying 'Big Data' methods—automated transcription, natural language processing, and network analysis—to long-run wealth inequality, social mobility, and elite persistence.
             <br><br>

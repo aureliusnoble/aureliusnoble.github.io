@@ -185,7 +185,8 @@ main {
   gap: 60px; /* Adds some space between the image and text */
   padding: 20px;
   font-family: 'Times New Roman', serif; /* Serif font for the header title */
-  font-size: 26px; /* Larger font size for the about section */
+  font-size: 22px; /* Balanced font size for the expanded bio */
+  line-height: 1.4;
 }
 
 .about-img img {
@@ -195,8 +196,21 @@ main {
 }
 
 .about-text {
-  max-width: 50%; /* Limit the text width to 50% of the .about-section */
-  /* Or use a fixed max-width in pixels if preferred, e.g., max-width: 600px; */
+  max-width: 55%; /* Limit the text width of the .about-section */
+}
+
+.about-text a:not(.cv-link) {
+  color: #0056b3;
+  text-decoration: underline;
+  text-decoration-color: rgba(0, 86, 179, 0.4);
+  text-underline-offset: 3px;
+  transition: color 0.2s ease, text-decoration-color 0.2s ease;
+}
+
+.about-text a:not(.cv-link):hover,
+.about-text a:not(.cv-link):focus {
+  color: #003d82;
+  text-decoration-color: #003d82;
 }
 
 .hamburger-menu {
