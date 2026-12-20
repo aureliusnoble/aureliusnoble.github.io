@@ -25,21 +25,21 @@ window.SITE_CONTENT = {
     },
     {
       title:
-        'The Structure and Evolution of Personal Faith in God: England, 1300-1858',
-      authors: 'with Neil J. Cummins',
-      image: 'assets/images/faith_graph.png',
-      pdf: 'papers/The_Structure_and_Evolution_of_Personal_Faith_in_God_England_1300-1858.pdf',
-      abstract:
-        "Using the full texts of roughly 26,000 English wills spanning 1300 to 1858, we construct quantitative measures of individual religiosity. We distinguish pro-forma performative belief in the preamble (<em>nominal religiosity</em>) from non-template religious expression in the substantive body of the will (<em>real religiosity</em>), and combine these indices with religious bequests and actions to estimate a continuous individual-level proxy for <em>latent religiosity</em> over five centuries. While all measures rise from 1300 to c. 1400 and nominal religiosity climbs to dominate 17th- and 18th-century wills before collapsing after 1750, real religious expression steadily declines from 1600 to 1850. Notably, latent religiosity began declining from high levels well before Henry VIII's Reformation of the 1530s, pointing to a long evolutionary shift in the English religious and cultural milieu preceding the Enlightenment and the Scientific and Industrial Revolutions.",
-    },
-    {
-      title:
         'The Persistence of the Aristocracy: Financial and Social Measures, England and Wales (1858-1907)',
       authors: null,
       image: 'assets/images/aristocracy_graph.png',
       pdf: 'papers/paper_aristocracy.pdf',
       abstract:
         'This study challenges narratives of aristocratic decline between 1858 to 1907, showing the resilience of title-holders to globalisation, industrialisation, and democratisation. Constructing a novel dataset of 2.2 million wealth-holders and genealogical links, it shows that title-holder wealth and status were highly persistent, and adapted through marriages and new title grants. I show this through the construction of several new measures of: wealth persistence, social mobility and hereditary background.',
+    },
+    {
+      title:
+        'The Structure and Evolution of Personal Faith in God: England, 1300-1858',
+      authors: 'with Neil J. Cummins',
+      image: 'assets/images/faith_graph.png',
+      pdf: 'papers/The_Structure_and_Evolution_of_Personal_Faith_in_God_England_1300-1858.pdf',
+      abstract:
+        "Using the full texts of roughly 26,000 English wills spanning 1300 to 1858, we construct quantitative measures of individual religiosity. We distinguish pro-forma performative belief in the preamble (<em>nominal religiosity</em>) from non-template religious expression in the substantive body of the will (<em>real religiosity</em>), and combine these indices with religious bequests and actions to estimate a continuous individual-level proxy for <em>latent religiosity</em> over five centuries. While all measures rise from 1300 to c. 1400 and nominal religiosity climbs to dominate 17th- and 18th-century wills before collapsing after 1750, real religious expression steadily declines from 1600 to 1850. Notably, latent religiosity began declining from high levels well before Henry VIII's Reformation of the 1530s, pointing to a long evolutionary shift in the English religious and cultural milieu preceding the Enlightenment and the Scientific and Industrial Revolutions.",
     },
     {
       title:
