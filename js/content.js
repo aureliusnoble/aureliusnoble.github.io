@@ -50,15 +50,6 @@ window.SITE_CONTENT = {
       abstract:
         "This paper explores the crucial role of merchant banks in early 20th century London in facilitating short-term credit and mitigating information asymmetries across long distances. Through network analysis and a novel biographical dataset of 164 bankers, it investigates the prevalence of 'relationship banking' and client sharing among banks. The findings reveal that borrowers often engaged with multiple banks, a practice tied to personal relationships between bankers, suggesting a collaborative network that influenced credit access. This study highlights the impact of personal connections on the international capital market.",
     },
-    {
-      title:
-        'A Testament to Revolution? The Nobility and Wealth Mobility in France, 1790-1870',
-      authors: 'with Noah Sutter',
-      image: 'assets/images/tsa_graph.png',
-      pdf: null,
-      abstract:
-        'This project looks at the persistence of the French nobility. The Revolution constituted a clear, violent break from the past. Yet, there has been little quantitative examination of how this affected the nobility. Who rose to take their place? In what institutions and organisations did they persist? Was decline related directly to the confiscation of assets? We aim to digitise the <em>tables des successions et absences</em>, and through this provide new estimates of social mobility and class based inequalities.',
-    },
   ],
 
   workshops: [
