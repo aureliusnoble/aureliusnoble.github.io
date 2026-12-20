@@ -35,6 +35,10 @@
   const DEFAULT_MOUSE_FORCE_NORM = -0.7;
   const MOUSE_EFFECT_RADIUS = 120;
   const MOUSE_EFFECT_RADIUS_SQ = MOUSE_EFFECT_RADIUS * MOUSE_EFFECT_RADIUS;
+  const TEXT_REPEL_MARGIN = 18;
+  const TEXT_REPEL_MARGIN_SQ = TEXT_REPEL_MARGIN * TEXT_REPEL_MARGIN;
+  const TEXT_REPEL_STRENGTH = 0.085;
+  const TEXT_INNER_STRENGTH = 0.11;
   const PARTICLE_DENSITY = 0.0003;
 
   const MIN_RANDOM_SCALE = 0.35;
@@ -176,6 +180,221 @@
 
   const mouse = { x: undefined, y: undefined };
 
+  // Cached document-space glyph bounding boxes for silent title outline repulsion
+  const measureRange =
+    typeof document.createRange === 'function' ? document.createRange() : null;
+  let obstacleRects = new Float32Array(64); // [docCx, docCy, hx, hy, ...]
+  let obstacleCount = 0;
+  let obsDocMinX = 0;
+  let obsDocMinY = 0;
+  let obsDocMaxX = 0;
+  let obsDocMaxY = 0;
+  let obstaclesDirty = true;
+  let pageScrollX = window.scrollX || 0;
+  let pageScrollY = window.scrollY || 0;
+
+  function pushObstacleRect(cx, cy, hx, hy) {
+    const idx = obstacleCount * 4;
+    if (idx + 4 > obstacleRects.length) {
+      const grown = new Float32Array(obstacleRects.length * 2);
+      grown.set(obstacleRects);
+      obstacleRects = grown;
+    }
+    obstacleRects[idx] = cx;
+    obstacleRects[idx + 1] = cy;
+    obstacleRects[idx + 2] = hx;
+    obstacleRects[idx + 3] = hy;
+    obstacleCount++;
+
+    const left = cx - hx - TEXT_REPEL_MARGIN;
+    const right = cx + hx + TEXT_REPEL_MARGIN;
+    const top = cy - hy - TEXT_REPEL_MARGIN;
+    const bottom = cy + hy + TEXT_REPEL_MARGIN;
+    if (left < obsDocMinX) obsDocMinX = left;
+    if (right > obsDocMaxX) obsDocMaxX = right;
+    if (top < obsDocMinY) obsDocMinY = top;
+    if (bottom > obsDocMaxY) obsDocMaxY = bottom;
+  }
+
+  function refreshTextObstacles() {
+    obstaclesDirty = false;
+    obstacleCount = 0;
+    obsDocMinX = Infinity;
+    obsDocMinY = Infinity;
+    obsDocMaxX = -Infinity;
+    obsDocMaxY = -Infinity;
+
+    if (typeof document.querySelectorAll !== 'function') return;
+
+    pageScrollX = window.scrollX || 0;
+    pageScrollY = window.scrollY || 0;
+
+    const navEl =
+      typeof document.querySelector === 'function'
+        ? document.querySelector('nav')
+        : null;
+    const includeNav =
+      !navEl ||
+      typeof window.getComputedStyle !== 'function' ||
+      window.getComputedStyle(navEl).position !== 'fixed';
+
+    const selector = includeNav
+      ? '.header-content h1, .header-content p, nav a, .section-heading'
+      : '.header-content h1, .header-content p, .section-heading';
+
+    const elements = document.querySelectorAll(selector);
+    for (let e = 0; e < elements.length; e++) {
+      const el = elements[e];
+      let rects;
+      if (measureRange) {
+        measureRange.selectNodeContents(el);
+        rects = measureRange.getClientRects();
+      } else if (typeof el.getBoundingClientRect === 'function') {
+        rects = [el.getBoundingClientRect()];
+      } else {
+        continue;
+      }
+
+      for (let r = 0; r < rects.length; r++) {
+        const rect = rects[r];
+        if (rect.width < 2 || rect.height < 2) continue;
+        const cx = (rect.left + rect.right) * 0.5 + pageScrollX;
+        const cy = (rect.top + rect.bottom) * 0.5 + pageScrollY;
+        // Pad slightly so stacked lines (title + subtitle) fuse with no seam trap
+        const hx = rect.width * 0.5 + 4;
+        const hy = rect.height * 0.45 + 4;
+        pushObstacleRect(cx, cy, hx, hy);
+      }
+    }
+  }
+
+  function isPointInsideAnyObstacleDoc(docX, docY) {
+    const rectLen = obstacleCount * 4;
+    for (let k = 0; k < rectLen; k += 4) {
+      if (
+        Math.abs(docX - obstacleRects[k]) <= obstacleRects[k + 2] &&
+        Math.abs(docY - obstacleRects[k + 1]) <= obstacleRects[k + 3]
+      ) {
+        return true;
+      }
+    }
+    return false;
+  }
+
+  function escapeDistanceFromUnionDoc(docX, docY, dirX, dirY) {
+    let probeX = docX;
+    let probeY = docY;
+    let total = 0;
+    const rectLen = obstacleCount * 4;
+
+    for (let pass = 0; pass < obstacleCount; pass++) {
+      let advanced = false;
+      for (let k = 0; k < rectLen; k += 4) {
+        const cx = obstacleRects[k];
+        const cy = obstacleRects[k + 1];
+        const hx = obstacleRects[k + 2];
+        const hy = obstacleRects[k + 3];
+        if (
+          Math.abs(probeX - cx) <= hx &&
+          Math.abs(probeY - cy) <= hy
+        ) {
+          let step = 0;
+          if (dirX > 0) step = cx + hx - probeX + 0.5;
+          else if (dirX < 0) step = probeX - (cx - hx) + 0.5;
+          else if (dirY > 0) step = cy + hy - probeY + 0.5;
+          else step = probeY - (cy - hy) + 0.5;
+
+          probeX += dirX * step;
+          probeY += dirY * step;
+          total += step;
+          advanced = true;
+        }
+      }
+      if (!advanced) break;
+    }
+    return total;
+  }
+
+  function applyTextRepulsion() {
+    if (obstaclesDirty) {
+      refreshTextObstacles();
+    }
+    if (obstacleCount === 0) return;
+
+    const sx = pageScrollX;
+    const sy = pageScrollY;
+    const minX = obsDocMinX - sx;
+    const maxX = obsDocMaxX - sx;
+    const minY = obsDocMinY - sy;
+    const maxY = obsDocMaxY - sy;
+    const w = canvas.width;
+    const h = canvas.height;
+
+    if (maxX < 0 || minX > w || maxY < 0 || minY > h) return;
+
+    const invMargin = 1 / TEXT_REPEL_MARGIN;
+    const rectLen = obstacleCount * 4;
+
+    for (let i = 0; i < count; i++) {
+      const x = px[i];
+      const y = py[i];
+      if (y > maxY || y < minY || x < minX || x > maxX) continue;
+
+      const docX = x + sx;
+      const docY = y + sy;
+
+      if (isPointInsideAnyObstacleDoc(docX, docY)) {
+        // Escape out of the union of stacked title/subtitle boxes along shortest exit ray
+        const dLeft = escapeDistanceFromUnionDoc(docX, docY, -1, 0);
+        const dRight = escapeDistanceFromUnionDoc(docX, docY, 1, 0);
+        const dUp = escapeDistanceFromUnionDoc(docX, docY, 0, -1);
+        const dDown = escapeDistanceFromUnionDoc(docX, docY, 0, 1);
+        const best = Math.min(dLeft, dRight, dUp, dDown);
+
+        if (best === dUp) vy[i] -= TEXT_INNER_STRENGTH;
+        else if (best === dDown) vy[i] += TEXT_INNER_STRENGTH;
+        else if (best === dLeft) vx[i] -= TEXT_INNER_STRENGTH;
+        else vx[i] += TEXT_INNER_STRENGTH;
+        continue;
+      }
+
+      let pushX = 0;
+      let pushY = 0;
+
+      for (let k = 0; k < rectLen; k += 4) {
+        const ox = docX - obstacleRects[k];
+        const oy = docY - obstacleRects[k + 1];
+        const hx = obstacleRects[k + 2];
+        const hy = obstacleRects[k + 3];
+
+        if (
+          Math.abs(ox) >= hx + TEXT_REPEL_MARGIN ||
+          Math.abs(oy) >= hy + TEXT_REPEL_MARGIN
+        ) {
+          continue;
+        }
+
+        const clampedX = ox < -hx ? -hx : ox > hx ? hx : ox;
+        const clampedY = oy < -hy ? -hy : oy > hy ? hy : oy;
+        const dx = ox - clampedX;
+        const dy = oy - clampedY;
+        const distSq = dx * dx + dy * dy;
+
+        if (distSq < TEXT_REPEL_MARGIN_SQ && distSq > 1e-4) {
+          const dist = Math.sqrt(distSq);
+          const mag =
+            (TEXT_REPEL_STRENGTH * (TEXT_REPEL_MARGIN - dist) * invMargin) /
+            dist;
+          pushX += dx * mag;
+          pushY += dy * mag;
+        }
+      }
+
+      vx[i] += pushX;
+      vy[i] += pushY;
+    }
+  }
+
   function calculateDesiredParticleCount() {
     return Math.max(
       16,
@@ -185,13 +404,27 @@
 
   function spawnParticle(index, width, height) {
     ptype[index] = (Math.random() * NUM_TYPES) | 0;
-    px[index] = Math.random() * width;
-    py[index] = Math.random() * height;
+    let x = Math.random() * width;
+    let y = Math.random() * height;
+    if (obstacleCount > 0) {
+      for (let attempt = 0; attempt < 5; attempt++) {
+        if (!isPointInsideAnyObstacleDoc(x + pageScrollX, y + pageScrollY)) {
+          break;
+        }
+        x = Math.random() * width;
+        y = Math.random() * height;
+      }
+    }
+    px[index] = x;
+    py[index] = y;
     vx[index] = 0;
     vy[index] = 0;
   }
 
   function initParticles(resetAll = false) {
+    if (obstaclesDirty) {
+      refreshTextObstacles();
+    }
     const desiredCount = calculateDesiredParticleCount();
     ensureCapacity(desiredCount);
     const w = canvas.width;
@@ -308,6 +541,8 @@
         }
       }
     }
+
+    applyTextRepulsion();
 
     if (
       includeMouse &&
@@ -542,6 +777,7 @@
   function resizeCanvas(isInitial = false) {
     canvas.width = window.innerWidth;
     canvas.height = window.innerHeight;
+    obstaclesDirty = true;
     rebuildGridDimensions();
     initParticles(isInitial);
     if (isInitial) {
@@ -550,6 +786,32 @@
   }
 
   window.addEventListener('resize', () => resizeCanvas(false));
+
+  window.addEventListener(
+    'scroll',
+    () => {
+      pageScrollX = window.scrollX || 0;
+      pageScrollY = window.scrollY || 0;
+    },
+    { passive: true }
+  );
+
+  document.addEventListener('DOMContentLoaded', () => {
+    obstaclesDirty = true;
+    const pageContentEl = document.getElementById('pageContent');
+    if (pageContentEl && typeof MutationObserver === 'function') {
+      const observer = new MutationObserver(() => {
+        obstaclesDirty = true;
+      });
+      observer.observe(pageContentEl, { childList: true });
+    }
+  });
+
+  if (document.fonts && document.fonts.ready) {
+    document.fonts.ready.then(() => {
+      obstaclesDirty = true;
+    });
+  }
 
   // Right-side pop-out parameter panel setup
   function initControlDrawer() {
