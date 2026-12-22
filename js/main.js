@@ -106,6 +106,46 @@ document.addEventListener('DOMContentLoaded', () => {
       </section>`;
   }
 
+  function renderMedia() {
+    const items = (content.media || [])
+      .map((item) => {
+        const metaParts = [item.outlet, item.date, item.byline].filter(Boolean);
+        const metaHtml = metaParts.length
+          ? `<p class="media-meta"><span class="media-outlet">${item.outlet}</span>${
+              item.date ? ` &middot; ${item.date}` : ''
+            }${item.byline ? ` &middot; <em>${item.byline}</em>` : ''}</p>`
+          : '';
+        const titleHtml = item.url
+          ? `<h3><a href="${item.url}" target="_blank" rel="noopener noreferrer" class="paper-link">${item.title}</a></h3>`
+          : `<h3>${item.title}</h3>`;
+        const articleBtn = item.url
+          ? `<a href="${item.url}" target="_blank" rel="noopener noreferrer" class="cv-link">Article</a>`
+          : '';
+        const paperBtn = item.paperUrl
+          ? `<a href="${item.paperUrl}" target="_blank" rel="noopener noreferrer" class="cv-link">Related Paper</a>`
+          : '';
+        const actionsHtml =
+          articleBtn || paperBtn
+            ? `<div class="media-actions">${articleBtn}${paperBtn}</div>`
+            : '';
+
+        return `
+          <div class="media-item">
+            ${metaHtml}
+            ${titleHtml}
+            <p class="media-desc">${item.description}</p>
+            ${actionsHtml}
+          </div>`;
+      })
+      .join('<hr>');
+
+    return `
+      <section class="media-section">
+        <h2 class="section-heading">Media</h2>
+        ${items}
+      </section>`;
+  }
+
   function renderWorkshops() {
     const items = content.workshops
       .map((w) => {
@@ -161,6 +201,8 @@ document.addEventListener('DOMContentLoaded', () => {
     research: renderResearch,
     workingpapers: renderResearch,
     inprogress: renderResearch,
+    media: renderMedia,
+    press: renderMedia,
     workshops: renderWorkshops,
     contact: renderContact,
   };
@@ -170,6 +212,7 @@ document.addEventListener('DOMContentLoaded', () => {
     if (pageName === 'workingpapers' || pageName === 'inprogress') {
       return 'research';
     }
+    if (pageName === 'press') return 'media';
     return renderers[pageName] ? pageName : 'about';
   }
 

@@ -65,6 +65,43 @@ window.SITE_CONTENT = {
     },
   ],
 
+  media: [
+    {
+      outlet: 'The Observer',
+      date: 'November 2026',
+      byline: 'James Tapper',
+      title:
+        'The science of Wolf Hall and Cromwell’s Reformation: Stats for 26,000 wills show that religion was in decline well before Henry VIII’s tantrums',
+      url: 'https://observer.co.uk/news/science-technology/article/the-science-of-wolf-hall-and-cromwells-reformation',
+      description:
+        'Feature on our AI-assisted analysis of roughly 26,000 historical English wills spanning 1300 to 1858 (with Neil J. Cummins), separating formulaic religious preambles from substantive expressions of faith across the English Reformation.',
+      paperUrl:
+        'papers/The_Structure_and_Evolution_of_Personal_Faith_in_God_England_1300-1858.pdf',
+    },
+    {
+      outlet: 'London School of Economics News',
+      date: 'November 2026',
+      byline: null,
+      title:
+        'LSE academic awarded UKRI Fellowship to unlock handwritten wills with AI',
+      url: 'https://www.lse.ac.uk/lse-academic-awarded-ukri-fellowship-to-unlock-handwritten-wills-with-ai',
+      description:
+        'Coverage of the UKRI Turing AI Pioneer Fellowship project (<em>AI Infrastructure for the Historical Record: From Archives to Data</em>), partnering LSE with READ-COOP / Transkribus to transcribe and extract structured economic data from 1.2 million handwritten English wills.',
+      paperUrl: null,
+    },
+    {
+      outlet: 'Le Monde',
+      date: 'November 2023',
+      byline: null,
+      title:
+        '« Malgré ce que nous avons appris à l’école sur la révolution industrielle, la richesse reste inextricablement liée à la détention d’un titre de noblesse »',
+      url: 'https://www.lemonde.fr/idees/article/2023/11/23/malgre-ce-que-nous-avons-appris-a-l-ecole-sur-la-revolution-industrielle-la-richesse-reste-inextricablement-liee-a-la-detention-d-un-titre-de-noblesse_6201847_3232.html',
+      description:
+        '<em>Le Monde Idées</em> feature on my British aristocracy study, discussing how title-holding wealth persisted and adapted across industrialisation, globalisation, and democratisation across 2.2 million probate and genealogical records.',
+      paperUrl: 'papers/paper_aristocracy.pdf',
+    },
+  ],
+
   workshops: [
     {
       title: 'Automated Transcription for Economic History',

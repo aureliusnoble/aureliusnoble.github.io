@@ -140,18 +140,27 @@ nav ul {
 
 nav ul li {
   display: inline-block;
-  padding: 0 32px;
+  padding: 0 24px;
   color: grey;
   font-variant: small-caps;
-  font-size: 36px;
+  font-size: 34px;
 }
 
 nav a {
   text-decoration: none;
   color: grey;
   font-variant: small-caps;
-  font-size: 36px;
+  font-size: 34px;
   transition: color 0.2s ease;
+}
+
+@media (min-width: 1025px) and (max-width: 1340px) {
+  nav ul li {
+    padding: 0 14px;
+  }
+  nav a {
+    font-size: 28px;
+  }
 }
 
 nav a:hover,
@@ -329,6 +338,67 @@ nav a.active-link {
 .research-content p {
   font-size: 18px;
   line-height: 1.4;
+}
+
+/* ==========================================================================
+   5b. Media Section
+   ========================================================================== */
+.media-section {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+  font-family: 'Times New Roman', serif;
+}
+
+.media-item {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  align-items: flex-start;
+  padding: 4px 0;
+}
+
+.media-meta {
+  font-size: 16px;
+  color: #555;
+  letter-spacing: 0.01em;
+}
+
+.media-outlet {
+  font-weight: bold;
+  font-variant: small-caps;
+  font-size: 18px;
+  color: #222;
+}
+
+.media-item h3 {
+  margin: 0;
+  font-size: 21px;
+  line-height: 1.35;
+}
+
+.media-item h3 a {
+  color: #000;
+  text-decoration: none;
+  transition: color 0.25s ease;
+}
+
+.media-item h3 a:hover,
+.media-item h3 a:focus {
+  color: #0056b3;
+}
+
+.media-desc {
+  font-size: 18px;
+  line-height: 1.45;
+  color: #222;
+}
+
+.media-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 4px;
 }
 
 /* ==========================================================================
