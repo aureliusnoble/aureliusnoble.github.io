@@ -91,6 +91,17 @@ window.SITE_CONTENT = {
         'papers/The_Structure_and_Evolution_of_Personal_Faith_in_God_England_1300-1858.pdf',
     },
     {
+      outlet: 'UK Research and Innovation (UKRI)',
+      date: 'November 2026',
+      byline: null,
+      title: 'UKRI invests in 20 Turing AI Fellows to strengthen UK capability',
+      url: 'https://www.ukri.org/news/ukri-invests-in-20-turing-ai-fellows-to-strengthen-uk-capability/',
+      description:
+        'National announcement of £39 million in UKRI funding across 20 new Turing AI Fellowships, including the Turing AI Pioneer Fellowship project <em>AI Infrastructure for the Historical Record: From Archives to Data</em> with LSE and READ-COOP / Transkribus.',
+      paperUrl:
+        'papers/The_Structure_and_Evolution_of_Personal_Faith_in_God_England_1300-1858.pdf',
+    },
+    {
       outlet: 'Le Monde',
       date: 'November 2023',
       byline: 'Antoine Reverchon',
