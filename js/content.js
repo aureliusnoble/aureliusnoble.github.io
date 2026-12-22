@@ -87,12 +87,13 @@ window.SITE_CONTENT = {
       url: 'https://www.lse.ac.uk/lse-academic-awarded-ukri-fellowship-to-unlock-handwritten-wills-with-ai',
       description:
         'Coverage of the UKRI Turing AI Pioneer Fellowship project (<em>AI Infrastructure for the Historical Record: From Archives to Data</em>), partnering LSE with READ-COOP / Transkribus to transcribe and extract structured economic data from 1.2 million handwritten English wills.',
-      paperUrl: null,
+      paperUrl:
+        'papers/The_Structure_and_Evolution_of_Personal_Faith_in_God_England_1300-1858.pdf',
     },
     {
       outlet: 'Le Monde',
       date: 'November 2023',
-      byline: null,
+      byline: 'Antoine Reverchon',
       title:
         '« Malgré ce que nous avons appris à l’école sur la révolution industrielle, la richesse reste inextricablement liée à la détention d’un titre de noblesse »',
       url: 'https://www.lemonde.fr/idees/article/2023/11/23/malgre-ce-que-nous-avons-appris-a-l-ecole-sur-la-revolution-industrielle-la-richesse-reste-inextricablement-liee-a-la-detention-d-un-titre-de-noblesse_6201847_3232.html',
